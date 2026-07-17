@@ -52,8 +52,19 @@ Feature roadmap and rationale live in the app repo
 ## Current implementation status (this repo)
 
 Bootstrapped via `create-next-app` (App Router, TypeScript, Tailwind
-CSS v4, ESLint) — no product content yet, just the default scaffold in
-`app/page.tsx`.
+CSS v4, ESLint, Bun as package manager). Full marketing site
+implemented with product content across multiple pages:
+
+- **`features/home/`** — Hero, features grid, how-it-works, pricing
+  teaser, FAQ, CTA sections
+- **`/pricing`** — Full pricing page with Free/Pro tiers
+- **`/upgrade`** — Stripe Checkout integration (receives handoff token
+  from app via `GET /checkout/handoff/{token}`, creates Checkout
+  Session with `client_reference_id`)
+- **`/contact`** — Contact form
+- **`/legal/*`** — Terms of Service, Privacy Policy, Cookie Policy
+- **`app/api/checkout/route.ts`** — Server-side Stripe Checkout Session
+  creation (Next.js Route Handler)
 
 UI is [shadcn/ui](https://ui.shadcn.com) (`components.json`), configured
 `base-luma` style on a `zinc` base color, `lucide-react` icons, RSC
@@ -61,10 +72,11 @@ enabled. Components are vendored as source into `components/ui/` (60
 installed — the full catalog: forms, overlays, navigation, charts,
 chat primitives, etc.) rather than pulled in as a package, so they're
 edited in place like any other project code. Supporting dirs: `lib/`
-(`cn()` utility) and `hooks/`. Primitives are `@base-ui/react` (per
-`components.json`'s `base-luma` style — not Radix); check a component's
-`base` field via `npx shadcn@latest info` before assuming `asChild`
-(Radix) vs `render` (Base UI) prop conventions.
+(`cn()` utility, `site-config.ts`), `hooks/`, `types/`, `components/shared/`.
+Primitives are `@base-ui/react` (per `components.json`'s `base-luma`
+style — not Radix); check a component's `base` field via `npx
+shadcn@latest info` before assuming `asChild` (Radix) vs `render` (Base
+UI) prop conventions.
 
 An AI agent skill for shadcn/ui is installed at
 `.agents/skills/shadcn/` (mirrored to `.claude/skills/shadcn/`, tracked
@@ -76,8 +88,5 @@ shadcn@latest add/search/docs/view`), composition rules (`FieldGroup`+
 UI should be built in this repo going forward.
 
 **Known gaps / next steps:**
-- No real landing page content — still the `create-next-app` starter,
-  now with shadcn/ui components available but not yet composed into
-  actual marketing pages/sections.
 - No deployment target configured (Vercel is the default assumption
-  given the tooling, but nothing is wired up).
+  given the tooling, but nothing is wired up yet).
