@@ -6,14 +6,14 @@ import { FaqSection } from "@/features/home/components/faq-section";
 import { CtaSection } from "@/features/home/components/cta-section";
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <FeaturesGrid />
-      <HowItWorks />
-      <PricingTeaser />
-      <FaqSection />
-      <CtaSection />
-    </>
-  );
+    return (
+        <>
+            <Hero />
+            <FeaturesGrid />
+            <HowItWorks />
+            <PricingTeaser />
+            <FaqSection />
+            <CtaSection />
+        </>
+    );
 }
