@@ -7,8 +7,10 @@ import { HeroMockup } from "@/features/home/components/hero-mockup";
 import { siteConfig } from "@/lib/site-config";
 
 export function Hero() {
+  // pt matches Section's default py-16 sm:py-24 exactly; pb-4 adds the
+  // extra 1rem needed to reach pb-20/sm:pb-28 total.
   return (
-    <Section className="pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <Section className="pb-4">
       <div className="grid items-center gap-16 lg:grid-cols-2">
         <div className="animate-hero-in flex flex-col items-start gap-6">
           <Badge variant="secondary">Now in development</Badge>

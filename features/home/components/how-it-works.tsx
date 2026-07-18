@@ -5,7 +5,14 @@ import { steps } from "@/features/home/data/steps";
 
 export function HowItWorks() {
   return (
-    <Section id="how-it-works" className="bg-muted/40">
+    <Section id="how-it-works" className="relative">
+      {/* Bleeds edge-to-edge and into Section's own py-16 sm:py-24, since
+          Section applies className to the max-w-6xl Container, not the
+          full-width <section>. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-1/2 -top-16 -bottom-16 -z-10 w-screen -translate-x-1/2 bg-muted/40 sm:-top-24 sm:-bottom-24"
+      />
       <Reveal>
         <SectionHeading
           eyebrow="How it works"

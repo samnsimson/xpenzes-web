@@ -8,8 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function UpgradeSuccessPage() {
+  // Section already applies py-16 sm:py-24 to the outer <section>;
+  // this adds the extra 1rem needed to reach py-20/sm:py-28 total.
   return (
-    <Section className="py-20 text-center sm:py-28">
+    <Section className="py-4 text-center">
       <AppReturnRedirect scheme="xpenzes://checkout/success" />
       <div className="animate-hero-in mx-auto flex max-w-md flex-col items-center gap-4">
         <CheckCircle2 className="size-12 text-primary" />

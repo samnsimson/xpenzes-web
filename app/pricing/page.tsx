@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <Section className="py-16 sm:py-24">
+    <Section>
       <SectionHeading
         eyebrow="Pricing"
         title="Simple pricing, no surprises"

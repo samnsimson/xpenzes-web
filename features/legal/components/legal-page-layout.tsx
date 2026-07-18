@@ -2,8 +2,10 @@ import { Section } from "@/components/shared/section";
 import type { LegalDocument } from "@/types";
 
 export function LegalPageLayout({ document }: { document: LegalDocument }) {
+  // pt/pb at mobile already match Section's default py-16; sm:-my-4 pulls
+  // back the extra 1rem Section's sm:py-24 adds, to reach sm:py-20 total.
   return (
-    <Section className="max-w-3xl py-16 sm:py-20">
+    <Section className="max-w-3xl sm:-my-4">
       <div className="flex flex-col gap-2 border-b border-border/60 pb-8">
         <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
           {document.title}

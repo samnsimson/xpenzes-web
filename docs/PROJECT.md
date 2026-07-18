@@ -42,12 +42,13 @@ Feature roadmap and rationale live in the app repo
   full architecture and binding conventions.
 - **`xpenzes-web`** (this repo) — the public marketing/landing site for
   Xpenzes. Next.js (App Router) + Tailwind, deployed as a static/SSR
-  site. It is **not** a client of `xpenzes-svc` — no Supabase auth, no
-  API calls to the backend, no shared business logic with the app. Its
-  job is to explain the product and drive installs/signups; content
-  (feature descriptions, positioning) should stay consistent with what
-  `xpenzes-app`'s feature-scope docs describe as shipped vs. not
-  started, but this site has no functional dependency on the backend.
+  site. Minimal backend dependency: calls `xpenzes-svc` once (`GET
+  /checkout/handoff/:token`) to resolve checkout tokens in the upgrade
+  flow. No Supabase auth (that's app-only), no shared business logic
+  with the app. Its job is to explain the product and drive
+  installs/signups; content (feature descriptions, positioning) should
+  stay consistent with what `xpenzes-app`'s feature-scope docs describe
+  as shipped vs. not started.
 
 ## Current implementation status (this repo)
 

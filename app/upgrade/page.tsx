@@ -17,8 +17,10 @@ export default async function UpgradePage({ searchParams }: UpgradePageProps) {
   const handoff = token ? await resolveCheckoutHandoff(token) : null;
 
   if (!token || !handoff) {
+    // Section already applies py-16 sm:py-24 to the outer <section>;
+    // this adds the extra 1rem needed to reach py-20/sm:py-28 total.
     return (
-      <Section className="py-20 text-center sm:py-28">
+      <Section className="py-4 text-center">
         <h1 className="font-heading text-2xl font-semibold tracking-tight">
           This link has expired
         </h1>
@@ -29,8 +31,10 @@ export default async function UpgradePage({ searchParams }: UpgradePageProps) {
     );
   }
 
+  // Section already applies py-16 sm:py-24 to the outer <section>;
+  // this adds the extra 1rem needed to reach py-20/sm:py-28 total.
   return (
-    <Section className="py-20 sm:py-28">
+    <Section className="py-4">
       <UpgradeClient
         token={token}
         initialCadence={plan === "yearly" ? "yearly" : "monthly"}

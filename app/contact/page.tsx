@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <Section className="py-16 sm:py-24">
+    <Section>
       <SectionHeading
         eyebrow="Contact"
         title="We'd like to hear from you"
