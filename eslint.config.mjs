@@ -13,6 +13,16 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Vendored shadcn/ui code ships setState-in-effect patterns (carousel, use-mobile)
+  // that trip React 19's react-hooks/set-state-in-effect. Rewriting them would drift
+  // from upstream and be clobbered on the next `shadcn add`, so relax that one rule
+  // for vendored paths only — it stays enforced in app/feature code.
+  {
+    files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

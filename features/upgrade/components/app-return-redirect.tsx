@@ -12,12 +12,12 @@ import { useEffect } from "react";
  * before that handoff happens.
  */
 export function AppReturnRedirect({ scheme }: { scheme: string }) {
-  useEffect(() => {
-    const id = setTimeout(() => {
-      window.location.href = scheme;
-    }, 1200);
-    return () => clearTimeout(id);
-  }, [scheme]);
+    useEffect(() => {
+        const id = setTimeout(() => {
+            window.location.href = scheme;
+        }, 1200);
+        return () => clearTimeout(id);
+    }, [scheme]);
 
-  return null;
+    return null;
 }
